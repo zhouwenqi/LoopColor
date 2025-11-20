@@ -1,0 +1,632 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    
+
+    <!-- primaryButtonStyle -->
+    <Style x:Key="primaryButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="SnapsToDevicePixels" Value="true" />
+        <Setter Property="OverridesDefaultStyle" Value="true" />
+        <Setter Property="Focusable" Value="false" />
+        <Setter Property="CommandParameter" Value="{Binding RelativeSource={RelativeSource Self}}" />
+        <Setter Property="Command" Value="{Binding ButtonClickCommand}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Border x:Name="Border"
+                            ToolTipService.ToolTip="{TemplateBinding ToolTip}"
+                            CornerRadius="6"
+                            BorderThickness="2"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{StaticResource rectAngleBorder}"
+                            RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform>
+                            <TransformGroup>
+                                <ScaleTransform x:Name="scaleTransform" ScaleX="1" ScaleY="1"/>
+                            </TransformGroup>
+                        </Border.RenderTransform>
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal">
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="scaleTransform"
+                         Storyboard.TargetProperty="ScaleX"
+                         To="1.0" Duration="0:0:0.1"/>
+                                        <DoubleAnimation Storyboard.TargetName="scaleTransform"
+                         Storyboard.TargetProperty="ScaleY"
+                         To="1.0" Duration="0:0:0.1"/>
+                                    </Storyboard>
+                                </VisualState>
+
+                                <VisualState x:Name="MouseOver">
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="scaleTransform"
+                         Storyboard.TargetProperty="ScaleX"
+                         To="1.1" Duration="0:0:0.1"/>
+                                        <DoubleAnimation Storyboard.TargetName="scaleTransform"
+                         Storyboard.TargetProperty="ScaleY"
+                         To="1.1" Duration="0:0:0.1"/>
+                                    </Storyboard>
+                                </VisualState>
+
+                                <VisualState x:Name="Pressed">
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="scaleTransform"
+                         Storyboard.TargetProperty="ScaleX"
+                         To="0.95" Duration="0:0:0.05"/>
+                                        <DoubleAnimation Storyboard.TargetName="scaleTransform"
+                         Storyboard.TargetProperty="ScaleY"
+                         To="0.95" Duration="0:0:0.05"/>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <ContentPresenter />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Binding IsViewBoxRadius}" Value="true">
+                            <Setter Property="CornerRadius" Value="20" TargetName="Border" />
+                            <Setter Property="RenderTransformOrigin" Value="0.5,0.5"  TargetName="Border" />
+                            <Setter Property="BorderBrush" Value="{StaticResource ThumbBackgroundBrush}"  TargetName="Border" />
+                        </DataTrigger>
+                    </ControlTemplate.Triggers>                    
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- twoColorLinearStyle -->
+    <Style x:Key="twoColorLinearStyle" TargetType="{x:Type Button}">
+        <Setter Property="SnapsToDevicePixels" Value="true" />
+        <Setter Property="OverridesDefaultStyle" Value="true" />
+        <Setter Property="Focusable" Value="false" />
+        <Setter Property="CommandParameter" Value="{Binding RelativeSource={RelativeSource Self}}" />
+        <Setter Property="Command" Value="{Binding ButtonClickCommand}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Border x:Name="Border"                        
+                        CornerRadius="6"
+                        BorderThickness="2"
+                        BorderBrush="{StaticResource rectAngleBorder}"
+                        RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform>
+                            <TransformGroup>
+                                <ScaleTransform x:Name="scaleTransform" ScaleX="1" ScaleY="1"/>
+                            </TransformGroup>
+                        </Border.RenderTransform>
+                        <Border.Background>
+                            <MultiBinding Converter="{StaticResource colorAlphaBrushConverter}" ConverterParameter="LinerAng">
+                                <Binding Path="PrimaryColor" />
+                                <Binding Path="Tag" RelativeSource="{RelativeSource TemplatedParent}" />
+                                <Binding Path="IsViewBoxRadius" />
+                            </MultiBinding>
+                        </Border.Background>
+                        <ToolTipService.ToolTip>
+                            <MultiBinding Converter="{StaticResource gradientBrushToStringConverter}">
+                                <Binding Path="Background" RelativeSource="{RelativeSource Self}"/>
+                                <Binding Path="IsViewRgb" />
+                            </MultiBinding>
+                        </ToolTipService.ToolTip>
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal">
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="scaleTransform"
+                     Storyboard.TargetProperty="ScaleX"
+                     To="1.0" Duration="0:0:0.1"/>
+                                        <DoubleAnimation Storyboard.TargetName="scaleTransform"
+                     Storyboard.TargetProperty="ScaleY"
+                     To="1.0" Duration="0:0:0.1"/>
+                                    </Storyboard>
+                                </VisualState>
+
+                                <VisualState x:Name="MouseOver">
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="scaleTransform"
+                     Storyboard.TargetProperty="ScaleX"
+                     To="1.1" Duration="0:0:0.1"/>
+                                        <DoubleAnimation Storyboard.TargetName="scaleTransform"
+                     Storyboard.TargetProperty="ScaleY"
+                     To="1.1" Duration="0:0:0.1"/>
+                                    </Storyboard>
+                                </VisualState>
+
+                                <VisualState x:Name="Pressed">
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="scaleTransform"
+                     Storyboard.TargetProperty="ScaleX"
+                     To="0.95" Duration="0:0:0.05"/>
+                                        <DoubleAnimation Storyboard.TargetName="scaleTransform"
+                     Storyboard.TargetProperty="ScaleY"
+                     To="0.95" Duration="0:0:0.05"/>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <ContentPresenter />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Binding IsViewBoxRadius}" Value="true">
+                            <Setter Property="CornerRadius" Value="50" TargetName="Border" />
+                            <Setter Property="RenderTransformOrigin" Value="0.5,0.5"  TargetName="Border" />
+                            <Setter Property="BorderBrush" Value="{StaticResource ThumbBackgroundBrush}"  TargetName="Border" />
+                        </DataTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    
+    <!-- twoColorRaidalStyle -->
+    <Style x:Key="twoColorRaidalStyle" TargetType="{x:Type Button}">
+        <Setter Property="SnapsToDevicePixels" Value="true" />
+        <Setter Property="OverridesDefaultStyle" Value="true" />
+        <Setter Property="Focusable" Value="false" />
+        <Setter Property="CommandParameter" Value="{Binding RelativeSource={RelativeSource Self}}" />
+        <Setter Property="Command" Value="{Binding ButtonClickCommand}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Border x:Name="Border"                        
+                    CornerRadius="6"
+                    BorderThickness="2"
+                    BorderBrush="{StaticResource rectAngleBorder}"
+                    RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform>
+                            <TransformGroup>
+                                <ScaleTransform x:Name="scaleTransform" ScaleX="1" ScaleY="1"/>
+                            </TransformGroup>
+                        </Border.RenderTransform>
+                        <Border.Background>
+                            <MultiBinding Converter="{StaticResource colorAlphaBrushConverter}" ConverterParameter="Raidal">
+                                <Binding Path="PrimaryColor" />
+                                <Binding Path="Tag" RelativeSource="{RelativeSource TemplatedParent}" />
+                                <Binding Path="IsViewBoxRadius" />
+                            </MultiBinding>
+                        </Border.Background>
+                        <ToolTipService.ToolTip>
+                            <MultiBinding Converter="{StaticResource gradientBrushToStringConverter}" ConverterParameter="Raidal">
+                                <Binding Path="Background" RelativeSource="{RelativeSource Self}"/>
+                                <Binding Path="IsViewRgb" />
+                            </MultiBinding>
+                        </ToolTipService.ToolTip>
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal">
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="scaleTransform"
+                 Storyboard.TargetProperty="ScaleX"
+                 To="1.0" Duration="0:0:0.1"/>
+                                        <DoubleAnimation Storyboard.TargetName="scaleTransform"
+                 Storyboard.TargetProperty="ScaleY"
+                 To="1.0" Duration="0:0:0.1"/>
+                                    </Storyboard>
+                                </VisualState>
+
+                                <VisualState x:Name="MouseOver">
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="scaleTransform"
+                 Storyboard.TargetProperty="ScaleX"
+                 To="1.1" Duration="0:0:0.1"/>
+                                        <DoubleAnimation Storyboard.TargetName="scaleTransform"
+                 Storyboard.TargetProperty="ScaleY"
+                 To="1.1" Duration="0:0:0.1"/>
+                                    </Storyboard>
+                                </VisualState>
+
+                                <VisualState x:Name="Pressed">
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="scaleTransform"
+                 Storyboard.TargetProperty="ScaleX"
+                 To="0.95" Duration="0:0:0.05"/>
+                                        <DoubleAnimation Storyboard.TargetName="scaleTransform"
+                 Storyboard.TargetProperty="ScaleY"
+                 To="0.95" Duration="0:0:0.05"/>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <ContentPresenter />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Binding IsViewBoxRadius}" Value="true">
+                            <Setter Property="CornerRadius" Value="50" TargetName="Border" />
+                            <Setter Property="RenderTransformOrigin" Value="0.5,0.5"  TargetName="Border" />
+                            <Setter Property="BorderBrush" Value="{StaticResource ThumbBackgroundBrush}"  TargetName="Border" />
+                        </DataTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- singleColorLinearStyle -->
+    <Style x:Key="singleColorLinearStyle" TargetType="{x:Type Button}">
+        <Setter Property="SnapsToDevicePixels" Value="true" />
+        <Setter Property="OverridesDefaultStyle" Value="true" />
+        <Setter Property="Focusable" Value="false" />
+        <Setter Property="CommandParameter" Value="{Binding RelativeSource={RelativeSource Self}}" />
+        <Setter Property="Command" Value="{Binding ButtonClickCommand}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Border x:Name="Border"                        
+                    CornerRadius="6"
+                    BorderThickness="2"
+                    BorderBrush="{StaticResource rectAngleBorder}"
+                    RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform>
+                            <TransformGroup>
+                                <ScaleTransform x:Name="scaleTransform" ScaleX="1" ScaleY="1"/>
+                            </TransformGroup>
+                        </Border.RenderTransform>
+                        <Border.Background>
+                            <MultiBinding Converter="{StaticResource colorSingleBrushConverter}" ConverterParameter="LinerAng">
+                                <Binding Path="ColorItems" />
+                                <Binding Path="Tag" RelativeSource="{RelativeSource TemplatedParent}" />
+                                <Binding Path="IsViewBoxRadius" />
+                            </MultiBinding>
+                        </Border.Background>
+                        <ToolTipService.ToolTip>
+                            <MultiBinding Converter="{StaticResource gradientBrushToStringConverter}">
+                                <Binding Path="Background" RelativeSource="{RelativeSource Self}"/>
+                                <Binding Path="IsViewRgb" />
+                            </MultiBinding>
+                        </ToolTipService.ToolTip>
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal">
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="scaleTransform"
+                 Storyboard.TargetProperty="ScaleX"
+                 To="1.0" Duration="0:0:0.1"/>
+                                        <DoubleAnimation Storyboard.TargetName="scaleTransform"
+                 Storyboard.TargetProperty="ScaleY"
+                 To="1.0" Duration="0:0:0.1"/>
+                                    </Storyboard>
+                                </VisualState>
+
+                                <VisualState x:Name="MouseOver">
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="scaleTransform"
+                 Storyboard.TargetProperty="ScaleX"
+                 To="1.1" Duration="0:0:0.1"/>
+                                        <DoubleAnimation Storyboard.TargetName="scaleTransform"
+                 Storyboard.TargetProperty="ScaleY"
+                 To="1.1" Duration="0:0:0.1"/>
+                                    </Storyboard>
+                                </VisualState>
+
+                                <VisualState x:Name="Pressed">
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="scaleTransform"
+                 Storyboard.TargetProperty="ScaleX"
+                 To="0.95" Duration="0:0:0.05"/>
+                                        <DoubleAnimation Storyboard.TargetName="scaleTransform"
+                 Storyboard.TargetProperty="ScaleY"
+                 To="0.95" Duration="0:0:0.05"/>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <ContentPresenter />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Binding IsViewBoxRadius}" Value="true">
+                            <Setter Property="CornerRadius" Value="50" TargetName="Border" />
+                            <Setter Property="RenderTransformOrigin" Value="0.5,0.5"  TargetName="Border" />
+                            <Setter Property="BorderBrush" Value="{StaticResource ThumbBackgroundBrush}"  TargetName="Border" />
+                        </DataTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- singleColorRaidalStyle -->
+    <Style x:Key="singleColorRaidalStyle" TargetType="{x:Type Button}">
+        <Setter Property="SnapsToDevicePixels" Value="true" />
+        <Setter Property="OverridesDefaultStyle" Value="true" />
+        <Setter Property="Focusable" Value="false" />
+        <Setter Property="CommandParameter" Value="{Binding RelativeSource={RelativeSource Self}}" />
+        <Setter Property="Command" Value="{Binding ButtonClickCommand}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Border x:Name="Border"                        
+                CornerRadius="6"
+                BorderThickness="2"
+                BorderBrush="{StaticResource rectAngleBorder}"
+                RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform>
+                            <TransformGroup>
+                                <ScaleTransform x:Name="scaleTransform" ScaleX="1" ScaleY="1"/>
+                            </TransformGroup>
+                        </Border.RenderTransform>
+                        <Border.Background>
+                            <MultiBinding Converter="{StaticResource colorSingleBrushConverter}" ConverterParameter="Raidal">
+                                <Binding Path="ColorItems" />
+                                <Binding Path="Tag" RelativeSource="{RelativeSource TemplatedParent}" />
+                                <Binding Path="IsViewBoxRadius" />
+                            </MultiBinding>
+                        </Border.Background>
+                        <ToolTipService.ToolTip>
+                            <MultiBinding Converter="{StaticResource gradientBrushToStringConverter}" ConverterParameter="Raidal" >
+                                <Binding Path="Background" RelativeSource="{RelativeSource Self}" />
+                                <Binding Path="IsViewRgb" />
+                            </MultiBinding>
+                        </ToolTipService.ToolTip>
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal">
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="scaleTransform"
+             Storyboard.TargetProperty="ScaleX"
+             To="1.0" Duration="0:0:0.1"/>
+                                        <DoubleAnimation Storyboard.TargetName="scaleTransform"
+             Storyboard.TargetProperty="ScaleY"
+             To="1.0" Duration="0:0:0.1"/>
+                                    </Storyboard>
+                                </VisualState>
+
+                                <VisualState x:Name="MouseOver">
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="scaleTransform"
+             Storyboard.TargetProperty="ScaleX"
+             To="1.1" Duration="0:0:0.1"/>
+                                        <DoubleAnimation Storyboard.TargetName="scaleTransform"
+             Storyboard.TargetProperty="ScaleY"
+             To="1.1" Duration="0:0:0.1"/>
+                                    </Storyboard>
+                                </VisualState>
+
+                                <VisualState x:Name="Pressed">
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="scaleTransform"
+             Storyboard.TargetProperty="ScaleX"
+             To="0.95" Duration="0:0:0.05"/>
+                                        <DoubleAnimation Storyboard.TargetName="scaleTransform"
+             Storyboard.TargetProperty="ScaleY"
+             To="0.95" Duration="0:0:0.05"/>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <ContentPresenter />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Binding IsViewBoxRadius}" Value="true">
+                            <Setter Property="CornerRadius" Value="50" TargetName="Border" />
+                            <Setter Property="RenderTransformOrigin" Value="0.5,0.5"  TargetName="Border" />
+                            <Setter Property="BorderBrush" Value="{StaticResource ThumbBackgroundBrush}"  TargetName="Border" />
+                        </DataTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- solidColorStyle -->
+    <Style x:Key="solidColorStyle" TargetType="{x:Type Button}">
+        <Setter Property="SnapsToDevicePixels" Value="true" />
+        <Setter Property="OverridesDefaultStyle" Value="true" />
+        <Setter Property="Focusable" Value="false" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="CommandParameter" Value="{Binding RelativeSource={RelativeSource Self}}" />
+        <Setter Property="Command" Value="{Binding DataContext.ButtonClickCommand, RelativeSource={RelativeSource AncestorType=Window}}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Border x:Name="Border"
+                        ToolTipService.ToolTip="{TemplateBinding ToolTip}"                       
+                        Background="{TemplateBinding Background}"
+                        RenderTransformOrigin="0.5,0.5">
+                        <Border.RenderTransform>
+                            <TransformGroup>
+                                <ScaleTransform x:Name="scaleTransform" ScaleX="1" ScaleY="1"/>
+                            </TransformGroup>
+                        </Border.RenderTransform>
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal">
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="scaleTransform"
+                     Storyboard.TargetProperty="ScaleX"
+                     To="1.0" Duration="0:0:0.1"/>
+                                        <DoubleAnimation Storyboard.TargetName="scaleTransform"
+                     Storyboard.TargetProperty="ScaleY"
+                     To="1.0" Duration="0:0:0.1"/>
+                                    </Storyboard>
+                                </VisualState>
+
+                                <VisualState x:Name="MouseOver">
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="scaleTransform"
+                     Storyboard.TargetProperty="ScaleX"
+                     To="1.1" Duration="0:0:0.1"/>
+                                        <DoubleAnimation Storyboard.TargetName="scaleTransform"
+                     Storyboard.TargetProperty="ScaleY"
+                     To="1.1" Duration="0:0:0.1"/>
+                                    </Storyboard>
+                                </VisualState>
+
+                                <VisualState x:Name="Pressed">
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="scaleTransform"
+                     Storyboard.TargetProperty="ScaleX"
+                     To="1" Duration="0:0:0.3"/>
+                                        <DoubleAnimation Storyboard.TargetName="scaleTransform"
+                     Storyboard.TargetProperty="ScaleY"
+                     To="1" Duration="0:0:0.1"/>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <ContentPresenter />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                             <Setter Property="Panel.ZIndex" Value="100" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- html button style -->
+    <Style x:Key="htmlButtonStyle1" TargetType="{x:Type Button}">
+        <Setter Property="SnapsToDevicePixels" Value="True"></Setter>
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Margin" Value="0 0 12 12" />
+        <Setter Property="CommandParameter" Value="{Binding RelativeSource={RelativeSource Self}}" />
+        <Setter Property="Command" Value="{Binding ButtonClickCommand}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Border x:Name="Border" Background="{TemplateBinding Background}" CornerRadius="6" Height="34" Width="100">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualStateGroup.Transitions>
+                                    <VisualTransition GeneratedDuration="0:0:0.3" />
+                                    <VisualTransition GeneratedDuration="0"
+                                  To="Pressed" />
+                                </VisualStateGroup.Transitions>
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="MouseOver">
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="Border"
+                                            Storyboard.TargetProperty="Opacity"
+                                            To="0.7" Duration="0:0:0.04"/>
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="Pressed">
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="Border"
+            Storyboard.TargetProperty="Opacity"
+            To="1" Duration="0:0:0.04"/>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Binding IsViewBoxRadius}" Value="true">
+                            <Setter Property="CornerRadius" Value="17" TargetName="Border" />
+                            <Setter Property="RenderTransformOrigin" Value="0.5,0.5"  TargetName="Border" />
+                        </DataTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="htmlButtonStyle2" TargetType="{x:Type Button}">
+        <Setter Property="SnapsToDevicePixels" Value="True"></Setter>
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Margin" Value="0 0 12 12" />
+        <Setter Property="CommandParameter" Value="{Binding RelativeSource={RelativeSource Self}}" />
+        <Setter Property="Command" Value="{Binding ButtonClickCommand}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    
+                    <Border x:Name="Border" Background="White" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="2" CornerRadius="6" Height="34" Width="100">
+                        <TextBlock x:Name="Text" Text="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <ContentPresenter />
+                        </TextBlock>
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualStateGroup.Transitions>
+                                    <VisualTransition GeneratedDuration="0:0:0.3" />
+                                    <VisualTransition GeneratedDuration="0"
+                      To="Pressed" />
+                                </VisualStateGroup.Transitions>
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="MouseOver">
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="Border"
+                                Storyboard.TargetProperty="Opacity"
+                                To="0.7" Duration="0:0:0.04"/>
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="Pressed">
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="Border"
+Storyboard.TargetProperty="Opacity"
+To="1" Duration="0:0:0.04"/>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Binding IsViewBoxRadius}" Value="true">
+                            <Setter Property="CornerRadius" Value="17" TargetName="Border" />
+                            <Setter Property="RenderTransformOrigin" Value="0.5,0.5"  TargetName="Border" />
+                        </DataTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="copyButtonStyle" TargetType="{x:Type Button}">
+        <Setter Property="SnapsToDevicePixels" Value="True"></Setter>
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Grid Background="Transparent">
+                        <Path RenderTransformOrigin="0.5,0.5" x:Name="Path" HorizontalAlignment="Center" VerticalAlignment="Center" Fill="#777777" Data="{StaticResource svgCopy}" Stretch="Fill">
+                            <Path.RenderTransform>
+                                <ScaleTransform ScaleX="1" ScaleY="1" CenterX="0.5" CenterY="0.5" />
+                            </Path.RenderTransform>
+                        </Path>
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="MouseOver">
+                                    <Storyboard>
+                                        <ColorAnimationUsingKeyFrames Storyboard.TargetName="Path"
+                        Storyboard.TargetProperty="(Shape.Fill).(SolidColorBrush.Color)">
+                                            <EasingColorKeyFrame KeyTime="0"
+                 Value="#555555" />
+                                        </ColorAnimationUsingKeyFrames>
+                                        <DoubleAnimation Storyboard.TargetName="Path"
+Storyboard.TargetProperty="(Panel.RenderTransform).(ScaleTransform.ScaleY)"
+To="1.1" Duration="0:0:0.1"/>
+                                        <DoubleAnimation Storyboard.TargetName="Path"
+Storyboard.TargetProperty="(Panel.RenderTransform).(ScaleTransform.ScaleX)"
+To="1.1" Duration="0:0:0.1"/>
+                                    </Storyboard>
+                                    
+                                </VisualState>
+                                <VisualState x:Name="Pressed">
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="Path"
+                    Storyboard.TargetProperty="(Panel.RenderTransform).(ScaleTransform.ScaleY)"
+                    To="0.95" Duration="0:0:0.1"/>
+                                        <DoubleAnimation Storyboard.TargetName="Path"
+                    Storyboard.TargetProperty="(Panel.RenderTransform).(ScaleTransform.ScaleX)"
+                    To="0.95" Duration="0:0:0.1"/>
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="Disabled" />
+                            </VisualStateGroup>                            
+                        </VisualStateManager.VisualStateGroups>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

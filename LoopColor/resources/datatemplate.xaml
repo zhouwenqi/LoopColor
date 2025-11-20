@@ -1,0 +1,50 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" 
+                    xmlns:local="clr-namespace:LoopColor"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DataTemplate x:Key="listRectangleTemplate">
+        <Grid SnapsToDevicePixels="True">
+            <Button Width="50" Height="50"  Style="{StaticResource solidColorStyle}">
+                <ToolTipService.ToolTip>
+                    <MultiBinding Converter="{StaticResource colorShadeToString}" >
+                        <Binding Path="Code"/>
+                        <Binding Path="BackgroundColor" Converter="{StaticResource colorHexConverter}" />
+                        <Binding Path="FontColor" Converter="{StaticResource colorHexConverter}" />
+                    </MultiBinding>
+                </ToolTipService.ToolTip>
+                <Border Width="50" Height="50" x:Name="Border">
+                    <Border.Background>
+                        <SolidColorBrush Color="{Binding BackgroundColor}" />
+                    </Border.Background>
+                    <TextBlock Margin="4 4 0 0" Text="{Binding Code}">
+                        <TextBlock.Foreground>
+                            <SolidColorBrush Color="{Binding FontColor}" />
+                        </TextBlock.Foreground>
+                    </TextBlock>
+                </Border>
+            </Button>
+        </Grid>
+    </DataTemplate>
+    <DataTemplate x:Key="listRaidalTemplate">
+        <Grid SnapsToDevicePixels="True">
+            <Button Width="50" Height="50" Margin="4 4 4 4" Style="{StaticResource solidColorStyle}">
+                <ToolTipService.ToolTip>
+                    <MultiBinding Converter="{StaticResource colorShadeToString}" >
+                        <Binding Path="Code"/>
+                        <Binding Path="BackgroundColor" Converter="{StaticResource colorHexConverter}" />
+                        <Binding Path="FontColor" Converter="{StaticResource colorHexConverter}" />
+                    </MultiBinding>
+                </ToolTipService.ToolTip>
+                <Border Width="50" Height="50" x:Name="Border" CornerRadius="25">
+                    <Border.Background>
+                        <SolidColorBrush Color="{Binding BackgroundColor}" />
+                    </Border.Background>
+                    <TextBlock Text="{Binding Code}" TextAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock.Foreground>
+                            <SolidColorBrush Color="{Binding FontColor}" />
+                        </TextBlock.Foreground>
+                    </TextBlock>
+                </Border>
+            </Button>            
+        </Grid>
+    </DataTemplate>
+</ResourceDictionary>

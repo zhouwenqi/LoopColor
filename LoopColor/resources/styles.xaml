@@ -1,0 +1,89 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:local="clr-namespace:LoopColor"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <local:ColorAlphaBrushConverter x:Key="colorAlphaBrushConverter" />
+    <local:ColorSingleBrushConverter x:Key="colorSingleBrushConverter" />
+    <local:ColorConverter x:Key="colorConverter" />
+    <local:GradientBrushToStringConverter x:Key="gradientBrushToStringConverter" />
+    <local:ColorShadeToString x:Key="colorShadeToString" />
+    <local:ColorHexConverter x:Key="colorHexConverter" />
+
+    <Color x:Key="BorderTopColor">#ffffff</Color>
+    <Color x:Key="BorderBottomColor">#A9A9A9</Color>
+    <Color x:Key="BorderHoberColor">#BABABA</Color>
+    <Color x:Key="BorderPressColor">#9D9D9D</Color>
+    <Color x:Key="BorderDisabledColor">#D3D3D3</Color>
+    <Color x:Key="PanelBorderColor">#CCCCCC</Color>
+    <Color x:Key="WindowBackgroundColor">#EDEDED</Color>
+    <Color x:Key="HtmlPreviewTitleColor">#999999</Color>
+
+    <Color x:Key="GlyphColor">#A9A9A9</Color>
+    <Color x:Key="GlyphMouseOver">#BABABA</Color>
+
+    <SolidColorBrush x:Key="panelBorderBrush" Color="{StaticResource PanelBorderColor}" />    
+    <SolidColorBrush x:Key="windowBackgroundBrush" Color="{StaticResource WindowBackgroundColor}" />
+    <SolidColorBrush x:Key="htmlPreviewHaderBrush" Color="{StaticResource HtmlPreviewTitleColor}" />
+
+    <LinearGradientBrush x:Key="ThumbBorderBrush" StartPoint="0,0" EndPoint="1,1">
+        <LinearGradientBrush.GradientStops>
+            <GradientStop Color="{StaticResource BorderTopColor}" Offset="0" />
+            <GradientStop Color="{StaticResource BorderBottomColor}" Offset="1" />
+        </LinearGradientBrush.GradientStops>
+    </LinearGradientBrush>
+    
+    <LinearGradientBrush x:Key="ThumbBackgroundBrush" StartPoint="0,0" EndPoint="1,1">
+        <LinearGradientBrush.GradientStops>
+            <GradientStop Color="{StaticResource BorderBottomColor}" Offset="0" />
+            <GradientStop Color="{StaticResource BorderTopColor}" Offset="1" />
+        </LinearGradientBrush.GradientStops>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="borderVecOut" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#ffffff" Offset="0" />
+        <GradientStop Color="#bdbdbd" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="borderHorOut" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#ffffff" Offset="0" />
+        <GradientStop Color="#bdbdbd" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="borderVecIn" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#bdbdbd" Offset="0" />
+        <GradientStop Color="#ffffff" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="borderHorIn" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#bdbdbd" Offset="0" />
+        <GradientStop Color="#ffffff" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="rectAngIn" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#bdbdbd" Offset="0" />
+        <GradientStop Color="#ffffff" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="rectAngOut" StartPoint="0,0" EndPoint="1,1">        
+        <GradientStop Color="#ffffff" Offset="0" />
+        <GradientStop Color="#bdbdbd" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="rectAngleBorder" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#bdbdbd" Offset="0" />
+        <GradientStop Color="#bdbdbd" Offset="0.49" />
+        <GradientStop Color="#ffffff" Offset="0.51" />
+        <GradientStop Color="#ffffff" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="btnAngleBorder" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#ffffff" Offset="0" />
+        <GradientStop Color="#ffffff" Offset="0.49" />
+        <GradientStop Color="#bdbdbd" Offset="0.51" />
+        <GradientStop Color="#bdbdbd" Offset="1" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="inputBackMask" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#aaeaeaea" Offset="0" />
+        <GradientStop Color="#ffffff" Offset="0.3" />
+        <GradientStop Color="#ffffff" Offset="0.8" />
+    </LinearGradientBrush>
+
+</ResourceDictionary>

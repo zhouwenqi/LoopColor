@@ -1,0 +1,22 @@
+﻿<Application x:Class="LoopColor.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:LoopColor"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>        
+        <ResourceDictionary>            
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/resources/styles.xaml" />
+                <ResourceDictionary Source="/resources/svg.xaml" />
+                <ResourceDictionary Source="/resources/silder.xaml" />
+                <ResourceDictionary Source="/resources/border.xaml" />
+                <ResourceDictionary Source="/resources/button.xaml" />
+                <ResourceDictionary Source="/resources/checkbox.xaml" />
+                <ResourceDictionary Source="/resources/datatemplate.xaml" />
+                <ResourceDictionary Source="/resources/textbox.xaml" />
+                <ResourceDictionary Source="/resources/tabpanel.xaml" />
+                <ResourceDictionary Source="/resources/scrollbar.xaml" />
+            </ResourceDictionary.MergedDictionaries>            
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
